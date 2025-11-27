@@ -15,17 +15,7 @@ import { Notebook } from './notebook.model';
 @Component({
     selector: 'app-notebooks',
     standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule,
-        ButtonModule,
-        CheckboxModule,
-        PaginatorModule,
-        ToastModule,
-        ConfirmDialogModule,
-        DragDropModule,
-        NotebookCardComponent
-    ],
+    imports: [CommonModule, FormsModule, ButtonModule, CheckboxModule, PaginatorModule, ToastModule, ConfirmDialogModule, DragDropModule, NotebookCardComponent],
     providers: [MessageService, ConfirmationService],
     template: `
         <p-toast></p-toast>
@@ -34,39 +24,21 @@ import { Notebook } from './notebook.model';
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-2xl font-semibold text-surface-900 dark:text-surface-0">Notebooks</h2>
             <div class="flex gap-2">
-                <p-button
-                    *ngIf="selectedNotebookIds.length > 0"
-                    label="Delete Selected"
-                    icon="pi pi-trash"
-                    severity="danger"
-                    (click)="onDeleteSelected()"
-                ></p-button>
+                <p-button *ngIf="selectedNotebookIds.length > 0" label="Delete Selected" icon="pi pi-trash" severity="danger" (click)="onDeleteSelected()"></p-button>
                 <p-button label="New Notebook" icon="pi pi-plus" (click)="onNewNotebook()"></p-button>
             </div>
         </div>
 
         <div *ngIf="totalNotebooks > 0" class="flex items-center gap-3 mb-4 pb-4 border-b border-surface-border">
-            <p-checkbox
-                [(ngModel)]="selectAllChecked"
-                (onChange)="onSelectAllChange()"
-                [binary]="true"
-                inputId="select-all-notebooks"
-            ></p-checkbox>
+            <p-checkbox [(ngModel)]="selectAllChecked" (onChange)="onSelectAllChange()" [binary]="true" inputId="select-all-notebooks"></p-checkbox>
             <label for="select-all-notebooks" class="cursor-pointer text-sm">
                 {{ selectAllChecked ? 'Deselect All' : 'Select All' }}
             </label>
-            <span *ngIf="selectedNotebookIds.length > 0" class="text-muted-color text-sm">
-                ({{ selectedNotebookIds.length }} selected)
-            </span>
+            <span *ngIf="selectedNotebookIds.length > 0" class="text-muted-color text-sm"> ({{ selectedNotebookIds.length }} selected) </span>
         </div>
 
         <div cdkDropList class="notebook-list" (cdkDropListDropped)="drop($event)">
-            <div
-                *ngFor="let notebook of paginatedNotebooks(); let i = index"
-                cdkDrag
-                [cdkDragData]="notebook"
-                class="mb-3"
-            >
+            <div *ngFor="let notebook of paginatedNotebooks(); let i = index" cdkDrag [cdkDragData]="notebook" class="mb-3">
                 <app-notebook-card
                     [notebook]="notebook"
                     [isSelected]="selectedNotebookIds.includes(notebook.id)"
@@ -78,12 +50,7 @@ import { Notebook } from './notebook.model';
         </div>
 
         <div class="flex justify-center mt-8" *ngIf="totalNotebooks > 0">
-            <p-paginator
-                [rows]="pageSize"
-                [totalRecords]="totalNotebooks"
-                [pageLinkSize]="5"
-                (onPageChange)="onPageChange($event)"
-            ></p-paginator>
+            <p-paginator [rows]="pageSize" [totalRecords]="totalNotebooks" [pageLinkSize]="5" (onPageChange)="onPageChange($event)"></p-paginator>
         </div>
 
         <div *ngIf="totalNotebooks === 0" class="text-center text-muted-color py-12">
@@ -91,32 +58,34 @@ import { Notebook } from './notebook.model';
             <p class="text-lg">No notebooks yet. Create your first notebook to get started!</p>
         </div>
     `,
-    styles: [`
-        :host ::ng-deep {
-            .notebook-list {
-                min-height: 400px;
-            }
+    styles: [
+        `
+            :host ::ng-deep {
+                .notebook-list {
+                    min-height: 400px;
+                }
 
-            .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
-                transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
-            }
+                .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+                    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+                }
 
-            .cdk-drag-placeholder {
-                opacity: 0.4;
-                background-color: var(--surface-ground);
-                border: 2px dashed var(--primary-color);
-                min-height: 60px;
-            }
+                .cdk-drag-placeholder {
+                    opacity: 0.4;
+                    background-color: var(--surface-ground);
+                    border: 2px dashed var(--primary-color);
+                    min-height: 60px;
+                }
 
-            .cdk-drag-animating {
-                transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
-            }
+                .cdk-drag-animating {
+                    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+                }
 
-            .cdk-drop-list.cdk-drop-list-dragging .cdk-drag-preview {
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                .cdk-drop-list.cdk-drop-list-dragging .cdk-drag-preview {
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                }
             }
-        }
-    `]
+        `
+    ]
 })
 export class Notebooks implements OnInit {
     notebooks = signal<Notebook[]>([]);

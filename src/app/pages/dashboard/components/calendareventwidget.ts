@@ -25,9 +25,7 @@ interface CalendarEvent {
         <div class="mt-6">
             <div class="font-semibold text-lg mb-4">Upcoming Events</div>
             <div *ngIf="events.length > 0; else noEvents" class="flex flex-col gap-3">
-                <div *ngFor="let event of events"
-                     class="flex items-start gap-3 p-3 rounded-lg border"
-                     [ngClass]="'border-' + event.color + '-500 bg-' + event.color + '-50 dark:bg-' + event.color + '-900/20'">
+                <div *ngFor="let event of events" class="flex items-start gap-3 p-3 rounded-lg border" [ngClass]="'border-' + event.color + '-500 bg-' + event.color + '-50 dark:bg-' + event.color + '-900/20'">
                     <div [ngClass]="'w-2 h-2 rounded-full mt-2 bg-' + event.color + '-500'" class="shrink-0"></div>
                     <div class="flex-1">
                         <div class="font-semibold text-surface-900 dark:text-surface-0">{{ event.title }}</div>
@@ -37,19 +35,19 @@ interface CalendarEvent {
                 </div>
             </div>
             <ng-template #noEvents>
-                <div class="text-center text-surface-500 dark:text-surface-400 py-4">
-                    No upcoming events
-                </div>
+                <div class="text-center text-surface-500 dark:text-surface-400 py-4">No upcoming events</div>
             </ng-template>
         </div>
     </div>`,
-    styles: [`
-        :host ::ng-deep {
-            .p-datepicker {
-                width: 100%;
+    styles: [
+        `
+            :host ::ng-deep {
+                .p-datepicker {
+                    width: 100%;
+                }
             }
-        }
-    `]
+        `
+    ]
 })
 export class CalendarEventWidget {
     selectedDate: Date | null = null;
