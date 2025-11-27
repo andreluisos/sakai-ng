@@ -2,17 +2,30 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
+import { CheckboxModule } from 'primeng/checkbox';
 import { MenuItem } from 'primeng/api';
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { FormsModule } from '@angular/forms';
 import { Notebook } from './notebook.model';
 
 @Component({
     selector: 'app-notebook-card',
     standalone: true,
-    imports: [CommonModule, ButtonModule, MenuModule, DragDropModule],
+    imports: [CommonModule, ButtonModule, MenuModule, CheckboxModule, DragDropModule, FormsModule],
     template: `
-        <div class="card flex items-center gap-4 p-4 hover:shadow-md transition-shadow duration-200 cursor-grab active:cursor-grabbing"
-             [class.cdk-drag-placeholder]="false">
+        <div class="card flex items-center gap-4 p-4 hover:shadow-md transition-shadow duration-200"
+             [class.bg-primary-50]="isSelected"
+             [class.dark:bg-primary-900/20]="isSelected">
+            <!-- Checkbox -->
+            <div class="flex items-center justify-center">
+                <p-checkbox
+                    [(ngModel)]="isSelected"
+                    (onChange)="onSelectionChange()"
+                    [binary]="true"
+                    [inputId]="'checkbox-' + notebook.id"
+                ></p-checkbox>
+            </div>
+
             <!-- Drag Handle -->
             <div class="drag-handle flex items-center justify-center text-muted-color hover:text-primary transition-colors"
                  cdkDragHandle
@@ -78,8 +91,10 @@ import { Notebook } from './notebook.model';
 })
 export class NotebookCardComponent {
     @Input() notebook!: Notebook;
+    @Input() isSelected = false;
     @Output() edit = new EventEmitter<Notebook>();
     @Output() delete = new EventEmitter<string>();
+    @Output() selectionChange = new EventEmitter<{ id: string; selected: boolean }>();
 
     items: MenuItem[] = [];
 
@@ -96,5 +111,9 @@ export class NotebookCardComponent {
                 command: () => this.delete.emit(this.notebook.id)
             }
         ];
+    }
+
+    onSelectionChange() {
+        this.selectionChange.emit({ id: this.notebook.id, selected: this.isSelected });
     }
 }
