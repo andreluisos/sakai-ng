@@ -12,6 +12,7 @@
     "private": true,
     "dependencies": {
         "@angular/animations": "^20",
+        "@angular/cdk": "^20.2.14",
         "@angular/common": "^20",
         "@angular/compiler": "^20",
         "@angular/core": "^20",
@@ -32,7 +33,7 @@
     },
     "devDependencies": {
         "@angular-devkit/build-angular": "^20",
-        "@angular/cli": "^20",
+        "@angular/cli": "^20.3.12",
         "@angular/compiler-cli": "^20",
         "@types/jasmine": "~5.1.0",
         "autoprefixer": "^10.4.20",

@@ -89,6 +89,11 @@ export class AppMenu {
                         label: 'Empty',
                         icon: 'pi pi-fw pi-circle-off',
                         routerLink: ['/pages/empty']
+                    },
+                    {
+                        label: 'Notebooks',
+                        icon: 'pi pi-fw pi-book',
+                        routerLink: ['/pages/notebooks']
                     }
                 ]
             },
