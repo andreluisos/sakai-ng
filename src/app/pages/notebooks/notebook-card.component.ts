@@ -86,6 +86,14 @@ import { Notebook } from './notebook.model';
             .card:hover {
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             }
+
+            .card.bg-primary-50 {
+                background-color: var(--primary-50);
+            }
+
+            .card.dark\:bg-primary-900\/20 {
+                background-color: rgba(var(--primary-900), 0.2);
+            }
         }
     `]
 })
