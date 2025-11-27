@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
+import { FormsModule } from '@angular/forms';
 
 interface CalendarEvent {
     date: Date;
@@ -13,18 +14,18 @@ interface CalendarEvent {
 @Component({
     standalone: true,
     selector: 'app-calendar-event-widget',
-    imports: [CommonModule, ButtonModule, CalendarModule],
+    imports: [CommonModule, ButtonModule, DatePickerModule, FormsModule],
     template: `<div class="card">
         <div class="flex items-center justify-between mb-6">
             <div class="font-semibold text-xl">Calendar</div>
         </div>
 
-        <p-calendar [(ngModel)]="selectedDate" [inline]="true" [showOtherMonths]="false"></p-calendar>
+        <p-datepicker [(ngModel)]="selectedDate" [inline]="true" [showOtherMonths]="false"></p-datepicker>
 
         <div class="mt-6">
             <div class="font-semibold text-lg mb-4">Upcoming Events</div>
             <div *ngIf="events.length > 0; else noEvents" class="flex flex-col gap-3">
-                <div *ngFor="let event of events" 
+                <div *ngFor="let event of events"
                      class="flex items-start gap-3 p-3 rounded-lg border"
                      [ngClass]="'border-' + event.color + '-500 bg-' + event.color + '-50 dark:bg-' + event.color + '-900/20'">
                     <div [ngClass]="'w-2 h-2 rounded-full mt-2 bg-' + event.color + '-500'" class="shrink-0"></div>
@@ -44,7 +45,7 @@ interface CalendarEvent {
     </div>`,
     styles: [`
         :host ::ng-deep {
-            .p-calendar {
+            .p-datepicker {
                 width: 100%;
             }
         }
