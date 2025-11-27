@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 interface StatItem {
     label: string;
@@ -66,6 +67,8 @@ export class StatsCardWidget {
         }
     ];
 
+    constructor(private router: Router) {}
+
     onStatClick(stat: StatItem) {
         console.log(`Clicked on ${stat.type}:`, {
             label: stat.label,
@@ -73,5 +76,9 @@ export class StatsCardWidget {
             type: stat.type,
             timestamp: new Date().toISOString()
         });
+
+        if (stat.type === 'notebooks') {
+            this.router.navigate(['/pages/notebooks']);
+        }
     }
 }
