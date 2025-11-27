@@ -35,15 +35,18 @@ import { Notebook } from './notebook.model';
         </div>
 
         <div cdkDropList class="notebook-list" (cdkDropListDropped)="drop($event)">
-            <app-notebook-card
-                *ngFor="let notebook of paginatedNotebooks; let i = index"
-                [notebook]="notebook"
-                [cdkDraggable]="true"
+            <div
+                *ngFor="let notebook of paginatedNotebooks(); let i = index"
+                cdkDrag
                 [cdkDragData]="notebook"
-                class="mb-3 block"
-                (edit)="onEditNotebook($event)"
-                (delete)="onDeleteNotebook($event)"
-            ></app-notebook-card>
+                class="mb-3"
+            >
+                <app-notebook-card
+                    [notebook]="notebook"
+                    (edit)="onEditNotebook($event)"
+                    (delete)="onDeleteNotebook($event)"
+                ></app-notebook-card>
+            </div>
         </div>
 
         <div class="flex justify-center mt-8" *ngIf="totalNotebooks > 0">
