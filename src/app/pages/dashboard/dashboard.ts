@@ -1,8 +1,15 @@
 import { Component } from '@angular/core';
+import { CalendarEventWidget } from './components/calendareventwidget';
 
 @Component({
     selector: 'app-dashboard',
-    imports: [],
-    template: `<div></div>`
+    imports: [CalendarEventWidget],
+    template: `
+        <div class="grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-6">
+                <app-calendar-event-widget />
+            </div>
+        </div>
+    `
 })
 export class Dashboard {}
