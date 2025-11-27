@@ -83,6 +83,11 @@ export class NotebookService {
         this.notebooksSubject.next(this.notebooks);
     }
 
+    deleteNotebooks(ids: string[]) {
+        this.notebooks = this.notebooks.filter((n) => !ids.includes(n.id));
+        this.notebooksSubject.next(this.notebooks);
+    }
+
     reorderNotebooks(notebooks: Notebook[]) {
         this.notebooks = notebooks;
         this.notebooksSubject.next(this.notebooks);
