@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
@@ -18,6 +19,7 @@ import { Notebook } from './notebook.model';
         CommonModule,
         FormsModule,
         ButtonModule,
+        CheckboxModule,
         PaginatorModule,
         ToastModule,
         ConfirmDialogModule,
@@ -31,7 +33,31 @@ import { Notebook } from './notebook.model';
 
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-2xl font-semibold text-surface-900 dark:text-surface-0">Notebooks</h2>
-            <p-button label="New Notebook" icon="pi pi-plus" (click)="onNewNotebook()"></p-button>
+            <div class="flex gap-2">
+                <p-button
+                    *ngIf="selectedNotebookIds.length > 0"
+                    label="Delete Selected"
+                    icon="pi pi-trash"
+                    severity="danger"
+                    (click)="onDeleteSelected()"
+                ></p-button>
+                <p-button label="New Notebook" icon="pi pi-plus" (click)="onNewNotebook()"></p-button>
+            </div>
+        </div>
+
+        <div *ngIf="totalNotebooks > 0" class="flex items-center gap-3 mb-4 pb-4 border-b border-surface-border">
+            <p-checkbox
+                [(ngModel)]="selectAllChecked"
+                (onChange)="onSelectAllChange()"
+                [binary]="true"
+                inputId="select-all-notebooks"
+            ></p-checkbox>
+            <label for="select-all-notebooks" class="cursor-pointer text-sm">
+                {{ selectAllChecked ? 'Deselect All' : 'Select All' }}
+            </label>
+            <span *ngIf="selectedNotebookIds.length > 0" class="text-muted-color text-sm">
+                ({{ selectedNotebookIds.length }} selected)
+            </span>
         </div>
 
         <div cdkDropList class="notebook-list" (cdkDropListDropped)="drop($event)">
@@ -43,8 +69,10 @@ import { Notebook } from './notebook.model';
             >
                 <app-notebook-card
                     [notebook]="notebook"
+                    [isSelected]="selectedNotebookIds.includes(notebook.id)"
                     (edit)="onEditNotebook($event)"
                     (delete)="onDeleteNotebook($event)"
+                    (selectionChange)="onNotebookSelectionChange($event)"
                 ></app-notebook-card>
             </div>
         </div>
@@ -93,6 +121,8 @@ import { Notebook } from './notebook.model';
 export class Notebooks implements OnInit {
     notebooks = signal<Notebook[]>([]);
     paginatedNotebooks = signal<Notebook[]>([]);
+    selectedNotebookIds: string[] = [];
+    selectAllChecked = false;
     pageSize = 5;
     first = 0;
     totalNotebooks = 0;
@@ -161,10 +191,50 @@ export class Notebooks implements OnInit {
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
                 this.notebookService.deleteNotebook(id);
+                this.selectedNotebookIds = this.selectedNotebookIds.filter((nid) => nid !== id);
                 this.messageService.add({
                     severity: 'success',
                     summary: 'Success',
                     detail: 'Notebook deleted',
+                    life: 3000
+                });
+            }
+        });
+    }
+
+    onNotebookSelectionChange(event: { id: string; selected: boolean }) {
+        if (event.selected) {
+            if (!this.selectedNotebookIds.includes(event.id)) {
+                this.selectedNotebookIds.push(event.id);
+            }
+        } else {
+            this.selectedNotebookIds = this.selectedNotebookIds.filter((id) => id !== event.id);
+            this.selectAllChecked = false;
+        }
+    }
+
+    onSelectAllChange() {
+        if (this.selectAllChecked) {
+            this.selectedNotebookIds = this.notebooks().map((n) => n.id);
+        } else {
+            this.selectedNotebookIds = [];
+        }
+    }
+
+    onDeleteSelected() {
+        const count = this.selectedNotebookIds.length;
+        this.confirmationService.confirm({
+            message: `Are you sure you want to delete ${count} notebook${count !== 1 ? 's' : ''}?`,
+            header: 'Confirm Bulk Delete',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.notebookService.deleteNotebooks(this.selectedNotebookIds);
+                this.selectedNotebookIds = [];
+                this.selectAllChecked = false;
+                this.messageService.add({
+                    severity: 'success',
+                    summary: 'Success',
+                    detail: `${count} notebook${count !== 1 ? 's' : ''} deleted`,
                     life: 3000
                 });
             }
