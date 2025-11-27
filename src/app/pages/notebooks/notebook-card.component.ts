@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { Notebook } from './notebook.model';
 
 @Component({
     selector: 'app-notebook-card',
     standalone: true,
-    imports: [CommonModule, ButtonModule, MenuModule],
+    imports: [CommonModule, ButtonModule, MenuModule, DragDropModule],
     template: `
         <div class="card flex items-center gap-4 p-4 hover:shadow-md transition-shadow duration-200 cursor-grab active:cursor-grabbing"
              [class.cdk-drag-placeholder]="false">
